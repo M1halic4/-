@@ -1,4 +1,4 @@
-﻿#define _CRT_NO_SECURE_WARNINGS
+﻿#define _CRT_SECURE_NO_WARNINGS
 
 #include <stdio.h>
 #include <math.h>
@@ -7,12 +7,13 @@
 
 #define MAX_EVENTS 100
 
-int addEvent(Event* buffer, int count, Event e);
-int checkEvent(const char* line, Event* e);
-
 typedef struct {
 	int h, m, n, requests, errors;
 }Event;
+
+int addEvent(Event* buffer, int count, Event e);
+int checkEvent(const char* line, Event* e);
+int timeDifference(const Event* a, const Event* b);
 
 int main()
 {
@@ -33,4 +34,10 @@ int checkEvent(const char* line, Event* e)
 	if (sscanf(line, "%d:%d %d %d %d", &e->h, &e->m, &e->n, &e->requests, &e->errors) != 5)
 		return 0;
 	return &e->h >= 0 && &e->h <= 23 && &e->m >= 0 && &e->m <= 59 && &e->n >= 0 && &e->requests >= 0 && &e->errors >= 0;
+}
+
+int timeDifference(const Event* a, const Event* b)
+{
+	int d = (b->h * 60 + b->m) - (a->h * 60 + a->m);
+	return d < 0 ? d + 1440 : d;
 }

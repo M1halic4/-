@@ -1,0 +1,4 @@
+﻿  KursovoiProject.c
+C:\Users\mihalich\source\KursovoiProject\KursovoiProject\KursovoiProject.c(36,29): warning C4047: <=: "int *" отличается по уровням косвенного обращения от "int"
+C:\Users\mihalich\source\KursovoiProject\KursovoiProject\KursovoiProject.c(36,58): warning C4047: <=: "int *" отличается по уровням косвенного обращения от "int"
+  KursovoiProject.vcxproj -> C:\Users\mihalich\source\KursovoiProject\x64\Debug\KursovoiProject.exe
