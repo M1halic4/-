@@ -18,6 +18,8 @@ int timeDifference(const Event* a, const Event* b);
 int checkArchive(const Event* buffer, int count);
 int isDuplicate(const Event* a, const Event* b);
 int processDuplicate(const Event* source, int length, Event* result);
+int findMax(const Event* a, int length);
+void sortEvents(Event* a, int length);
 
 
 int main()
@@ -72,4 +74,33 @@ int processDuplicate(const Event* source, int length, Event* result)
 		if (!duplicate) result[count++] = source[i];
 	}
 	return count;
+}
+
+int findMax(const Event* a, int length)
+{
+	if (length <= 0) return -1;
+	int mx = 0;
+
+	for (int i = 0; i < length; i++)
+	{
+		if (a[i].requests > a[mx].requests)
+			mx = i;
+	}
+	return mx;
+}
+
+void sortEvents(Event* a, int length)
+{
+	for (int i = 0; i < length - 1; i++)
+	{
+		for (int j = 0; j < length - 1; j++)
+		{
+			if (a[j].requests > a[j + 1].requests)
+			{
+				Event tmp = a[j];
+				a[j] = a[j + 1];
+				a[j + 1] = tmp;
+			}
+		}
+	}
 }
