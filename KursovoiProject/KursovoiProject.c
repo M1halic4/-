@@ -16,6 +16,9 @@ int addEvent(Event* buffer, int count, Event e);
 int checkEvent(const char* line, Event* e);
 int timeDifference(const Event* a, const Event* b);
 int checkArchive(const Event* buffer, int count);
+int isDuplicate(const Event* a, const Event* b);
+int processDuplicate(const Event* source, int length, Event* result);
+
 
 int main()
 {
@@ -50,3 +53,23 @@ int checkArchive(const Event* buffer, int count)
 	return timeDifference(&buffer[0], &buffer[count - 1]) >= 60;
 }
 
+int isDuplicate(const Event* a, const Event* b)
+{
+	return a->node == b->node && a->requests == b->requests;
+}
+
+int processDuplicate(const Event* source, int length, Event* result)
+{
+	int count = 0;
+
+	for (int i = 0; i < length; i++)
+	{
+		int duplicate = 0;
+		for (int j = 0; j < count && !duplicate; j++)
+		{
+			duplicate = isDuplicate(&source[i], &result[j]);
+		}
+		if (!duplicate) result[count++] = source[i];
+	}
+	return count;
+}
