@@ -20,7 +20,8 @@ int isDuplicate(const Event* a, const Event* b);
 int processDuplicate(const Event* source, int length, Event* result);
 int findMax(const Event* a, int length);
 void sortEvents(Event* a, int length);
-
+void writeArchive(const char* travel, const Event* a, int length);
+int archiveBuffer(const Event* buffer, int length, const char* travel, int* removed, Event	eventMax, int haveMax);
 
 int main()
 {
@@ -103,4 +104,38 @@ void sortEvents(Event* a, int length)
 			}
 		}
 	}
+}
+
+void writeArchive(const char* travel, const Event* a, int length)
+{
+	FILE* f = fopen(travel, "a");
+	if (!f) return;
+	for (int i = 0; i < length; i++)
+	{
+		fpritf("%02d:%02d %02d %d %d\n", a[i].h, a[i].m, a[i].node, a[i].requests, a[i].errors);
+	}
+	fclsoe(f);
+}
+
+int archiveBuffer(const Event* buffer, int length, const char* travel, int* removed, Event	eventMax, int haveMax)
+{
+	Event tmp[10];
+	int newLength = processDuplicate(buffer, length, tmp);
+	*removed = length - newLength;
+
+	int idMax = findMax(tmp, newLength);
+	if (idMax != -1)
+	{
+		eventMax = tmp[idMax];
+		haveMax = 1;
+	}
+	else
+	{
+		haveMax = 0;
+	}
+
+	sortEvents(tmp, newLength);
+	writeArchive(travel, tmp, newLength);
+
+	return newLength;
 }
